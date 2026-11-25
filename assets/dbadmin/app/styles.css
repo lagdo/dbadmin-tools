@@ -92,7 +92,6 @@ div.pure-g {
 #jaxon-dbadmin .dbadmin-table-column-null input {
     margin-top: 10px;
 }
-#jaxon-dbadmin .dbadmin-table-column-buttons,
 #jaxon-dbadmin .dbadmin-table-column-buttons-header {
     padding-left: 1px;
     padding-right: 1px;
@@ -116,7 +115,7 @@ div.pure-g {
     font-weight: 600;
 }
 #jaxon-dbadmin .dbadmin-table-edit-header-buttons {
-    width: 80px;
+    width: 85px;
     padding-left: 5px;
 }
 #jaxon-dbadmin .dbadmin-table-edit-column,
@@ -223,11 +222,11 @@ div.pure-g {
 /* Chrome, Safari, Edge, Opera */
 input.dbadmin-no-arrows::-webkit-outer-spin-button,
 input.dbadmin-no-arrows::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
+  -webkit-appearance: none;
+  margin: 0;
 }
 
 /* Firefox */
 input.dbadmin-no-arrows[type=number] {
-    -moz-appearance: textfield;
+  -moz-appearance: textfield;
 }
