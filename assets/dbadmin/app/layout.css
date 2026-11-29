@@ -88,3 +88,15 @@
   padding: 10px;
   overflow: auto;
 }
+#jaxon-dbadmin .jaxon-dbadmin-export-items-header {
+  width: 100%;
+  padding-right: 8px;
+}
+#jaxon-dbadmin .jaxon-dbadmin-export-items-content {
+  max-height: calc(100vh - 237px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  row-gap: 5px;
+  padding-right: 8px;
+}
