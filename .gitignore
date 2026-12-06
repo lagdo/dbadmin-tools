@@ -1,4 +1,5 @@
 /vendor/*
 /node_modules/*
-/assets/dbadmin/editor/*js
+/assets/dbadmin/dist/*js
+/assets/dbadmin/dist/*css
 package-lock.json

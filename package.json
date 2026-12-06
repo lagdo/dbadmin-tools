@@ -1,5 +1,6 @@
 {
   "name": "dbadmin-tools",
+  "type": "module",
   "version": "1.0.0",
   "main": "index.js",
   "license": "MIT",
@@ -7,8 +8,12 @@
     "@codemirror/lang-sql": "^6.10.0",
     "@codemirror/state": "^6.7.1",
     "codemirror": "^6.0.2",
-    "webpack": "^5.108.4",
-    "webpack-cli": "^7.2.1"
+    "css-loader": "^7.1.5",
+    "css-minimizer-webpack-plugin": "^8.0.0",
+    "mini-css-extract-plugin": "^2.10.2",
+    "terser-webpack-plugin": "^5.6.1",
+    "webpack": "^5.113.0",
+    "webpack-cli": "^7.3.1"
   },
   "dependencies": {},
   "scripts": {

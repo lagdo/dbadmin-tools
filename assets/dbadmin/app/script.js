@@ -1,3 +1,5 @@
+import { Spinner } from './spin.js';
+
 jaxon.dbadmin = {};
 
 (function(self) {
@@ -134,6 +136,25 @@ jaxon.dbadmin = {};
 
         const display = foreignKey === '' ? 'none' : 'flex';
         $('.dbadmin-column-foreign-key-edit-row', `#${formId}`).css('display', display);
+    };
+
+    /**
+     * @param {string} selectActionId
+     * @param {string} storageFieldId
+     * @param {string} gzipFieldId
+     *
+     * @returns {void}
+     */
+    self.onExportActionChanged = (selectActionId, storageFieldId, gzipFieldId) => {
+        const selectValue = $(`#${selectActionId}`).val();
+        selectValue === 'open' && $('input', `#${gzipFieldId}`).prop('checked', false);
+        $('input', `#${gzipFieldId}`).prop('disabled', selectValue === 'open');
+
+        // Show or hide the storage fields.
+        const storageField = $(`#${storageFieldId}`);
+        const hideStorageFields = selectValue !== 'store';
+        storageField.css('display', hideStorageFields ? 'none' : 'block');
+        $('input, button', storageField).prop('disabled', hideStorageFields);
     };
 
     /**
@@ -303,13 +324,13 @@ jaxon.dbadmin = {};
 
 jaxon.dom.ready(() => {
     const spin = {
-        spinner: new Spin.Spinner({ position: 'fixed' }),
+        spinner: new Spinner({ position: 'fixed' }).spin(document.body),
         count: 0, // To make sure that the spinner is started once.
         cursor: jaxon.config.cursor.update,
     };
 
     const cursorUpdateDisabled = ({ type, name, method }) => type === 'class' &&
-        name === 'Lagdo.DbAdmin.App.Ajax.Admin.Db.Command.Import' && method === 'updateStatus';
+        jaxon.dbadmin.noCursor.some(({ func }) => func === `${name}.${method}`);
 
     // Replace the default Jaxon defined cursor with our custom spinner.
     jaxon.config.cursor.update = {
